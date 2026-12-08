@@ -105,11 +105,12 @@
     - "Hardware debugging"
   robots:
     - name: "Robot 1"
-      image: ""
+      folder: "robocon/2023/Robot1"
       role: ""
       mechanisms: []
     - name: "Robot 2"
-      image: ""
+      folder: "robocon/2023/Robot2"
       role: ""
       mechanisms: []
+  gallery_folder: "robocon/2023"
   gallery: []

@@ -273,21 +273,14 @@ are skipped). {% endcomment %} {% assign rc_files = site.static_files | where_ex
     {% endif %}
 
     <div class="rc-robots">
-      {% for r in y.robots %} {% assign imgs = "" | split: "" %} {% if r.folder and r.folder != "" %} {% assign prefix = r.folder | prepend:
-      "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix %} {% case ext %}
-      {% when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign imgs = imgs | push: url %} {% endcase %} {% endif
-      %} {% endfor %} {% elsif r.image and r.image != "" %} {% assign url = r.image | prepend: "assets/img/" | relative_url %} {% assign imgs = imgs |
-      push: url %} {% endif %}
+      {% assign shown = 0 %} {% for r in y.robots %} {% assign imgs = "" | split: "" %} {% if r.folder and r.folder != "" %} {% assign prefix =
+      r.folder | prepend: "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix
+      %} {% case ext %} {% when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign imgs = imgs | push: url %} {%
+      endcase %} {% endif %} {% endfor %} {% elsif r.image and r.image != "" %} {% assign url = r.image | prepend: "assets/img/" | relative_url %} {%
+      assign imgs = imgs | push: url %} {% endif %} {% if imgs.size > 0 %}{% assign shown = shown | plus: 1 %}{% endif %}
       <div class="rc-robot">
         {% if imgs.size > 0 %}
-        <img
-          class="rc-rotate"
-          src="{{ imgs[0] }}"
-          data-imgs="{{ imgs | jsonify | escape }}"
-          alt="{{ y.year }} {{ r.name }}"
-          loading="lazy"
-          data-zoomable
-        />
+        <img class="rc-rotate" src="{{ imgs[0] }}" data-imgs="{{ imgs | jsonify | escape }}" alt="{{ y.year }} {{ r.name }}" loading="lazy" />
         {% else %}
         <div class="rc-placeholder">Photo coming soon</div>
         {% endif %}
@@ -320,13 +313,14 @@ are skipped). {% endcomment %} {% assign rc_files = site.static_files | where_ex
     "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix %} {% case ext %} {%
     when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign gal = gal | push: url %} {% endcase %} {% endif %} {%
     endfor %} {% endif %} {% for g in y.gallery %} {% assign url = g | prepend: "assets/img/" | relative_url %} {% assign gal = gal | push: url %} {%
-    endfor %} {% if gal.size > 0 or y.team_video != "" and y.team_video %}
+    endfor %} {% comment %} The robot cards already show one photo each; the dropdown only appears if it has more to show. {% endcomment %} {% assign
+    extra = gal.size | minus: shown %} {% if extra > 0 or y.team_video != "" and y.team_video %}
     <details class="rc-more">
       <summary>Show all {{ y.year }} photos{% if y.team_video != "" and y.team_video %} &amp; video{% endif %}</summary>
       {% if gal.size > 0 %}
       <div class="rc-gallery">
         {% for g in gal %}
-        <img src="{{ g }}" alt="Robocon {{ y.year }} photo {{ forloop.index }}" loading="lazy" data-zoomable />
+        <img src="{{ g }}" alt="Robocon {{ y.year }} photo {{ forloop.index }}" loading="lazy" />
         {% endfor %}
       </div>
       {% endif %} {% if y.team_video != "" and y.team_video %}
