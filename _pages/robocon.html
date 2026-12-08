@@ -102,6 +102,9 @@ nav_order: 3
     overflow: hidden;
     background: var(--global-card-bg-color, transparent);
   }
+  .rc-robot img {
+    transition: opacity 0.3s ease;
+  }
   .rc-robot img,
   .rc-placeholder {
     display: block;
@@ -235,6 +238,9 @@ nav_order: 3
   <p class="rc-note">AIR = All India Rank at DD Robocon India, among 100+ teams.</p>
 </div>
 
+{% comment %} All Robocon photos, found automatically under assets/img/robocon/. Only original photos are used (the .webp copies made by ImageMagick
+are skipped). {% endcomment %} {% assign rc_files = site.static_files | where_exp: "f", "f.path contains '/assets/img/robocon/'" | sort: "path" %}
+
 <div class="rc-timeline">
   {% for y in site.data.robocon %}
   <section class="rc-year" id="robocon-{{ y.year }}">
@@ -267,10 +273,21 @@ nav_order: 3
     {% endif %}
 
     <div class="rc-robots">
-      {% for r in y.robots %}
+      {% for r in y.robots %} {% assign imgs = "" | split: "" %} {% if r.folder and r.folder != "" %} {% assign prefix = r.folder | prepend:
+      "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix %} {% case ext %}
+      {% when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign imgs = imgs | push: url %} {% endcase %} {% endif
+      %} {% endfor %} {% elsif r.image and r.image != "" %} {% assign url = r.image | prepend: "assets/img/" | relative_url %} {% assign imgs = imgs |
+      push: url %} {% endif %}
       <div class="rc-robot">
-        {% if r.image != "" and r.image %}
-        <img src="{{ r.image | prepend: 'assets/img/' | relative_url }}" alt="{{ r.name }}" loading="lazy" data-zoomable />
+        {% if imgs.size > 0 %}
+        <img
+          class="rc-rotate"
+          src="{{ imgs[0] }}"
+          data-imgs="{{ imgs | jsonify | escape }}"
+          alt="{{ y.year }} {{ r.name }}"
+          loading="lazy"
+          data-zoomable
+        />
         {% else %}
         <div class="rc-placeholder">Photo coming soon</div>
         {% endif %}
@@ -299,18 +316,17 @@ nav_order: 3
         {% endfor %}
       </ul>
     </div>
-    {% endif %} {% if y.gallery.size > 0 or y.team_video != "" and y.team_video %}
+    {% endif %} {% assign gal = "" | split: "" %} {% if y.gallery_folder and y.gallery_folder != "" %} {% assign prefix = y.gallery_folder | prepend:
+    "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix %} {% case ext %} {%
+    when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign gal = gal | push: url %} {% endcase %} {% endif %} {%
+    endfor %} {% endif %} {% for g in y.gallery %} {% assign url = g | prepend: "assets/img/" | relative_url %} {% assign gal = gal | push: url %} {%
+    endfor %} {% if gal.size > 0 or y.team_video != "" and y.team_video %}
     <details class="rc-more">
-      <summary>Show more photos &amp; video</summary>
-      {% if y.gallery.size > 0 %}
+      <summary>Show all {{ y.year }} photos{% if y.team_video != "" and y.team_video %} &amp; video{% endif %}</summary>
+      {% if gal.size > 0 %}
       <div class="rc-gallery">
-        {% for g in y.gallery %}
-        <img
-          src="{{ g | prepend: 'assets/img/' | relative_url }}"
-          alt="Robocon {{ y.year }} photo {{ forloop.index }}"
-          loading="lazy"
-          data-zoomable
-        />
+        {% for g in gal %}
+        <img src="{{ g }}" alt="Robocon {{ y.year }} photo {{ forloop.index }}" loading="lazy" data-zoomable />
         {% endfor %}
       </div>
       {% endif %} {% if y.team_video != "" and y.team_video %}
@@ -323,6 +339,50 @@ nav_order: 3
 </div>
 
 <script>
+  // Rotating robot photos: every 5 minutes each card shows another random photo from its folder.
+  // The pick depends only on the current 5-minute window, so it also changes while the page stays open.
+  (function () {
+    var PERIOD = 5 * 60 * 1000;
+    function hash(n, slot, seed) {
+      var h = (slot * 2654435761 + seed * 40503) >>> 0;
+      h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0;
+      h = Math.imul(h ^ (h >>> 13), 3266489917) >>> 0;
+      return ((h ^ (h >>> 16)) >>> 0) % n;
+    }
+    // Random photo for this window, never the same as the previous window's:
+    // starting each day from a random photo, every window jumps ahead by a random 1..n-1 steps.
+    function pick(n, slot, seed) {
+      var start = slot - (slot % 288); // 288 five-minute windows per day
+      var i = hash(n, start, seed);
+      for (var k = start + 1; k <= slot; k++) i = (i + 1 + hash(n - 1, k, seed)) % n;
+      return i;
+    }
+    var cards = Array.prototype.slice.call(document.querySelectorAll("img.rc-rotate"));
+    function update() {
+      var slot = Math.floor(Date.now() / PERIOD);
+      cards.forEach(function (img, i) {
+        var list = JSON.parse(img.getAttribute("data-imgs") || "[]");
+        if (list.length < 2) return;
+        var next = list[pick(list.length, slot, i + 1)];
+        if (img.getAttribute("src") === next) return;
+        var pre = new Image();
+        pre.onload = function () {
+          img.style.opacity = 0;
+          setTimeout(function () {
+            img.src = next;
+            img.style.opacity = 1;
+          }, 300);
+        };
+        pre.src = next;
+      });
+    }
+    cards.forEach(function (img) {
+      var list = JSON.parse(img.getAttribute("data-imgs") || "[]");
+      if (list.length > 1) img.src = list[pick(list.length, Math.floor(Date.now() / PERIOD), cards.indexOf(img) + 1)];
+    });
+    setInterval(update, 30 * 1000);
+  })();
+
   // Click-to-load YouTube: show a thumbnail, load the player only when clicked.
   document.querySelectorAll(".rc-video[data-yt]").forEach(function (box) {
     var id = box.getAttribute("data-yt");

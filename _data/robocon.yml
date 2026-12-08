@@ -2,6 +2,14 @@
 # Listed newest first; the page shows entries in this order.
 #
 # Paths are relative to assets/img/ (images) and assets/pdf/ (rulebooks).
+#
+# Robot photos, either:
+#   folder: "robocon/2024/Robot1"   every photo in that folder; the card shows a random one, changing every 5 minutes
+#   image:  "robocon/2024/r1.jpg"   one fixed photo
+# Show-more gallery:
+#   gallery_folder: "robocon/2024"  every photo in that folder and all its subfolders
+#   gallery: [robocon/x.jpg, ...]   extra photos added after those (optional)
+# Folder names are case-sensitive and must match exactly (Robot1, not robot1).
 # YouTube fields take only the video ID, e.g. for https://www.youtube.com/watch?v=dQw4w9WgXcQ use "dQw4w9WgXcQ".
 # Any field left empty ("" or []) is simply hidden on the page.
 #
@@ -72,13 +80,14 @@
     - "Single-battery power system with overcurrent and overvoltage protection"
   robots:
     - name: "Robot 1 (R1)"
-      image: ""
+      folder: "robocon/2024/Robot1" # shows a random photo from this folder, changes every 5 min
       role: "Manual robot"
       mechanisms: []
     - name: "Robot 2 (R2)"
-      image: ""
+      folder: "robocon/2024/Robot2"
       role: "Autonomous robot"
       mechanisms: []
+  gallery_folder: "robocon/2024" # every photo in this folder and its subfolders
   gallery: []
 
 - year: 2023
