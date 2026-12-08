@@ -1,94 +1,106 @@
-# Robocon timeline data — rendered by _pages/robocon.html
+# Robocon timeline data, rendered by _pages/robocon.html
 # Listed newest first; the page shows entries in this order.
 #
 # Paths are relative to assets/img/ (images) and assets/pdf/ (rulebooks).
 # YouTube fields take only the video ID, e.g. for https://www.youtube.com/watch?v=dQw4w9WgXcQ use "dQw4w9WgXcQ".
 # Any field left empty ("" or []) is simply hidden on the page.
+#
+# air:        All India Rank at DD Robocon India (number only)
+# highlight:  optional badge for a year without an AIR, e.g. a standout robot
+# awards:     optional list of award badges
 
 - year: 2026
-  theme: "Theme name"
-  summary: "One-line description of the year's task and contest rules."
-  air: ""
+  theme: "Kung Fu Quest"
+  summary: "Two robots craft weapons and gather martial-arts manuals."
+  air: 2
+  highlight: ""
   awards: []
   theme_video: ""
   rulebook: "" # e.g. robocon/2026_rulebook.pdf
   team_video: ""
-  my_role: "What I worked on this year."
+  contributions:
+    - "Electronics architecture and embedded programming"
+    - "Hardware debugging"
+    - "Mentored new members"
   robots:
     - name: "Robot 1"
       image: "" # e.g. robocon/2026/robot1.jpg
-      role: "What this robot does in the game."
-      mechanisms:
-        - "Special mechanism"
+      role: ""
+      mechanisms: []
     - name: "Robot 2"
       image: ""
-      role: "What this robot does in the game."
-      mechanisms:
-        - "Special mechanism"
+      role: ""
+      mechanisms: []
   gallery: [] # e.g. [robocon/2026/g1.jpg, robocon/2026/g2.jpg]
 
 - year: 2025
-  theme: "Theme name"
-  summary: "One-line description of the year's task and contest rules."
+  theme: "Robot Basketball"
+  summary: "Robots dribble, pass and shoot."
   air: ""
+  highlight: "Jump & Dunk robot"
   awards: []
   theme_video: ""
   rulebook: ""
   team_video: ""
-  my_role: "What I worked on this year."
+  contributions:
+    - "Electronics Head: led the electronics of both robots"
+    - "Developed the jump-and-dunk robot"
   robots:
     - name: "Robot 1"
       image: ""
-      role: "What this robot does in the game."
+      role: ""
       mechanisms:
-        - "Special mechanism"
+        - "Basketball shooting mechanism"
     - name: "Robot 2"
       image: ""
-      role: "What this robot does in the game."
+      role: ""
       mechanisms:
-        - "Special mechanism"
+        - "Jump & Dunk: a robot that jumps to score"
   gallery: []
 
 - year: 2024
-  theme: "Theme name"
-  summary: "One-line description of the year's task and contest rules."
-  air: ""
+  theme: "Harvest Day"
+  summary: "A rice-farming challenge on terraced fields."
+  air: 3
+  highlight: ""
   awards: []
   theme_video: ""
   rulebook: ""
   team_video: ""
-  my_role: "What I worked on this year."
+  contributions:
+    - "Three-wheel swerve drive with IMU, odometry and encoders"
+    - "Single-battery power system with overcurrent and overvoltage protection"
   robots:
-    - name: "Robot 1"
+    - name: "Robot 1 (R1)"
       image: ""
-      role: "What this robot does in the game."
-      mechanisms:
-        - "Special mechanism"
-    - name: "Robot 2"
+      role: "Manual robot"
+      mechanisms: []
+    - name: "Robot 2 (R2)"
       image: ""
-      role: "What this robot does in the game."
-      mechanisms:
-        - "Special mechanism"
+      role: "Autonomous robot"
+      mechanisms: []
   gallery: []
 
 - year: 2023
-  theme: "Theme name"
-  summary: "One-line description of the year's task and contest rules."
-  air: ""
+  theme: "Casting Flowers over Angkor Wat"
+  summary: "Robots throw rings onto poles."
+  air: 2
+  highlight: ""
   awards: []
   theme_video: ""
   rulebook: ""
   team_video: ""
-  my_role: "What I worked on this year."
+  contributions:
+    - "Embedded firmware on STM32 and TM4C"
+    - "Motor drivers over the CAN bus"
+    - "Hardware debugging"
   robots:
     - name: "Robot 1"
       image: ""
-      role: "What this robot does in the game."
-      mechanisms:
-        - "Special mechanism"
+      role: ""
+      mechanisms: []
     - name: "Robot 2"
       image: ""
-      role: "What this robot does in the game."
-      mechanisms:
-        - "Special mechanism"
+      role: ""
+      mechanisms: []
   gallery: []

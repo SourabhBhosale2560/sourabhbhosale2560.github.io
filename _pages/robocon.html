@@ -1,8 +1,8 @@
 ---
 layout: page
-title: robocon
+title: Robocon
 permalink: /robocon/
-description: Four years with my university Robocon team (2023–2026) — eight robots, four themes.
+description: Four seasons of DD Robocon India with MIT Tech Team, MIT World Peace University. Eight robots, four themes.
 nav: true
 nav_order: 3
 ---
@@ -10,6 +10,14 @@ nav_order: 3
 <style>
   .rc-intro {
     margin-bottom: 2rem;
+  }
+  .rc-note {
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+  .rc-role ul {
+    margin: 0.3rem 0 0;
+    padding-left: 1.2rem;
   }
   .rc-timeline {
     position: relative;
@@ -206,9 +214,25 @@ nav_order: 3
 
 <div class="rc-intro">
   <p>
-    From 2023 to 2026 I was a member of my university's Robocon team. Every year brings a new theme and a new set of contest rules, and each year we
-    designed and built two robots for it — eight robots in total across four contests.
+    <a href="https://en.wikipedia.org/wiki/ABU_Robocon" target="_blank" rel="noopener">ABU Robocon</a> (the ABU Asia-Pacific Robot Contest) is an
+    international college robotics competition founded in 2002 by the Asia-Pacific Broadcasting Union. Every year the host country announces a new
+    theme and rulebook, and university teams design and build robots that must complete the task within a fixed match time. Each member country sends
+    one team. In India that team is chosen through
+    <a href="https://en.wikipedia.org/wiki/Robocon_India" target="_blank" rel="noopener">DD Robocon India</a>, the national contest organised by
+    Doordarshan, where 100+ university teams compete and the national winner goes on to represent India at ABU Robocon.
   </p>
+  <p>
+    From 2022 to 2026 I was part of <strong>MIT Tech Team</strong>, the Robocon team of MIT World Peace University, Pune. Each season brought a new
+    theme and new rules, and each season we built two robots for it: eight robots across four themes.
+  </p>
+  <p><strong>My roles</strong></p>
+  <ul>
+    <li>Embedded Robotics Programmer (2022 to 2026)</li>
+    <li>Electronics Head (2025)</li>
+    <li>Project manager, using Scrum</li>
+    <li>Mentor for new members</li>
+  </ul>
+  <p class="rc-note">AIR = All India Rank at DD Robocon India, among 100+ teams.</p>
 </div>
 
 <div class="rc-timeline">
@@ -218,7 +242,10 @@ nav_order: 3
       <h2>{{ y.year }}</h2>
       {% if y.theme != "" %}<span class="rc-theme">{{ y.theme }}</span>{% endif %} {% if y.air != "" and y.air %}<span class="rc-badge"
         >AIR {{ y.air }}</span
-      >{% endif %} {% for a in y.awards %}<span class="rc-badge rc-award">{{ a }}</span>{% endfor %}
+      >{% endif %} {% if y.highlight != "" and y.highlight %}<span class="rc-badge">{{ y.highlight }}</span>{% endif %} {% for a in y.awards %}<span
+        class="rc-badge rc-award"
+        >{{ a }}</span
+      >{% endfor %}
     </div>
 
     {% if y.summary != "" %}
@@ -263,8 +290,15 @@ nav_order: 3
       {% endfor %}
     </div>
 
-    {% if y.my_role != "" and y.my_role %}
-    <p class="rc-role"><strong>My contribution:</strong> {{ y.my_role }}</p>
+    {% if y.contributions.size > 0 %}
+    <div class="rc-role">
+      <strong>My contribution</strong>
+      <ul>
+        {% for c in y.contributions %}
+        <li>{{ c }}</li>
+        {% endfor %}
+      </ul>
+    </div>
     {% endif %} {% if y.gallery.size > 0 or y.team_video != "" and y.team_video %}
     <details class="rc-more">
       <summary>Show more photos &amp; video</summary>
