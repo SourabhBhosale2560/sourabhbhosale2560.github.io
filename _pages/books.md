@@ -2,8 +2,9 @@
 layout: book-shelf
 title: bookshelf
 permalink: /books/
-nav: true
+nav: false
 nav_order: 4
+published: false # bookshelf removed from the site; delete this line and set nav: true to bring it back
 collection: books
 ---
 
