@@ -60,6 +60,11 @@ on:
 permissions:
   contents: write
 
+# Run one deploy at a time, so an older build can never finish after (and overwrite) a newer one.
+concurrency:
+  group: deploy-site-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   deploy:
     # available images: https://github.com/actions/runner-images#available-images
