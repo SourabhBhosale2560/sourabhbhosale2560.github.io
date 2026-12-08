@@ -1,0 +1,306 @@
+---
+layout: page
+title: robocon
+permalink: /robocon/
+description: Four years with my university Robocon team (2023–2026) — eight robots, four themes.
+nav: true
+nav_order: 3
+---
+
+<style>
+  .rc-intro {
+    margin-bottom: 2rem;
+  }
+  .rc-timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 3px solid var(--global-theme-color, #b509ac);
+  }
+  .rc-year {
+    position: relative;
+    margin-bottom: 3rem;
+  }
+  .rc-year::before {
+    content: "";
+    position: absolute;
+    left: calc(-2rem - 10px);
+    top: 0.45rem;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--global-theme-color, #b509ac);
+    border: 3px solid var(--global-bg-color, #fff);
+  }
+  .rc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+  }
+  .rc-head h2 {
+    margin: 0;
+  }
+  .rc-theme {
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .rc-badge {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--global-theme-color, #b509ac);
+  }
+  .rc-badge.rc-award {
+    background: transparent;
+    color: var(--global-theme-color, #b509ac);
+    border: 1px solid var(--global-theme-color, #b509ac);
+  }
+  .rc-summary {
+    margin: 0.5rem 0 0.75rem;
+  }
+  .rc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .rc-btn {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border: 1px solid var(--global-divider-color, #ccc);
+    color: var(--global-text-color, #222);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .rc-btn:hover {
+    border-color: var(--global-theme-color, #b509ac);
+    color: var(--global-theme-color, #b509ac);
+    text-decoration: none;
+  }
+  .rc-robots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .rc-robot {
+    border: 1px solid var(--global-divider-color, #ddd);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .rc-robot img,
+  .rc-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .rc-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    opacity: 0.6;
+    background: var(--global-divider-color, #eee);
+  }
+  .rc-robot-body {
+    padding: 0.75rem 1rem;
+  }
+  .rc-robot-body h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.35rem;
+  }
+  .rc-robot-body ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.2rem;
+  }
+  .rc-role {
+    margin-top: 1rem;
+  }
+  .rc-more {
+    margin-top: 1rem;
+  }
+  .rc-more summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--global-theme-color, #b509ac);
+  }
+  .rc-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .rc-gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .rc-video {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 16 / 9;
+    margin-top: 0.75rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+  }
+  .rc-video button {
+    all: unset;
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+  }
+  .rc-video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  .rc-video .rc-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rc-video .rc-play::after {
+    content: "";
+    border-style: solid;
+    border-width: 10px 0 10px 17px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .rc-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .rc-theme-video[hidden] {
+    display: none;
+  }
+  @media (max-width: 576px) {
+    .rc-timeline {
+      padding-left: 1.25rem;
+    }
+    .rc-year::before {
+      left: calc(-1.25rem - 10px);
+    }
+  }
+</style>
+
+<div class="rc-intro">
+  <p>
+    From 2023 to 2026 I was a member of my university's Robocon team. Every year brings a new theme and a new set of contest rules, and each year we
+    designed and built two robots for it — eight robots in total across four contests.
+  </p>
+</div>
+
+<div class="rc-timeline">
+  {% for y in site.data.robocon %}
+  <section class="rc-year" id="robocon-{{ y.year }}">
+    <div class="rc-head">
+      <h2>{{ y.year }}</h2>
+      {% if y.theme != "" %}<span class="rc-theme">{{ y.theme }}</span>{% endif %} {% if y.air != "" and y.air %}<span class="rc-badge"
+        >AIR {{ y.air }}</span
+      >{% endif %} {% for a in y.awards %}<span class="rc-badge rc-award">{{ a }}</span>{% endfor %}
+    </div>
+
+    {% if y.summary != "" %}
+    <p class="rc-summary">{{ y.summary }}</p>
+    {% endif %}
+
+    <div class="rc-links">
+      {% if y.theme_video != "" and y.theme_video %}
+      <button class="rc-btn" type="button" onclick="var v=document.getElementById('rc-theme-{{ y.year }}');v.hidden=!v.hidden;">▶ Theme video</button>
+      {% endif %} {% if y.rulebook != "" and y.rulebook %}
+      <a class="rc-btn" href="{{ y.rulebook | prepend: 'assets/pdf/' | relative_url }}" target="_blank" rel="noopener">📄 Rulebook</a>
+      {% endif %}
+    </div>
+
+    {% if y.theme_video != "" and y.theme_video %}
+    <div class="rc-theme-video" id="rc-theme-{{ y.year }}" hidden>
+      <div class="rc-video" data-yt="{{ y.theme_video }}"></div>
+    </div>
+    {% endif %}
+
+    <div class="rc-robots">
+      {% for r in y.robots %}
+      <div class="rc-robot">
+        {% if r.image != "" and r.image %}
+        <img src="{{ r.image | prepend: 'assets/img/' | relative_url }}" alt="{{ r.name }}" loading="lazy" data-zoomable />
+        {% else %}
+        <div class="rc-placeholder">Photo coming soon</div>
+        {% endif %}
+        <div class="rc-robot-body">
+          <h3>{{ r.name }}</h3>
+          {% if r.role != "" %}
+          <div>{{ r.role }}</div>
+          {% endif %} {% if r.mechanisms.size > 0 %}
+          <ul>
+            {% for m in r.mechanisms %}
+            <li>{{ m }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if y.my_role != "" and y.my_role %}
+    <p class="rc-role"><strong>My contribution:</strong> {{ y.my_role }}</p>
+    {% endif %} {% if y.gallery.size > 0 or y.team_video != "" and y.team_video %}
+    <details class="rc-more">
+      <summary>Show more photos &amp; video</summary>
+      {% if y.gallery.size > 0 %}
+      <div class="rc-gallery">
+        {% for g in y.gallery %}
+        <img
+          src="{{ g | prepend: 'assets/img/' | relative_url }}"
+          alt="Robocon {{ y.year }} photo {{ forloop.index }}"
+          loading="lazy"
+          data-zoomable
+        />
+        {% endfor %}
+      </div>
+      {% endif %} {% if y.team_video != "" and y.team_video %}
+      <div class="rc-video" data-yt="{{ y.team_video }}"></div>
+      {% endif %}
+    </details>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<script>
+  // Click-to-load YouTube: show a thumbnail, load the player only when clicked.
+  document.querySelectorAll(".rc-video[data-yt]").forEach(function (box) {
+    var id = box.getAttribute("data-yt");
+    var btn = document.createElement("button");
+    btn.setAttribute("aria-label", "Play video");
+    btn.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy"><span class="rc-play"></span>';
+    btn.addEventListener("click", function () {
+      box.innerHTML =
+        '<iframe src="https://www.youtube-nocookie.com/embed/' +
+        id +
+        '?autoplay=1" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    });
+    box.appendChild(btn);
+  });
+</script>

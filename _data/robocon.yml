@@ -1,0 +1,94 @@
+# Robocon timeline data — rendered by _pages/robocon.html
+# Listed newest first; the page shows entries in this order.
+#
+# Paths are relative to assets/img/ (images) and assets/pdf/ (rulebooks).
+# YouTube fields take only the video ID, e.g. for https://www.youtube.com/watch?v=dQw4w9WgXcQ use "dQw4w9WgXcQ".
+# Any field left empty ("" or []) is simply hidden on the page.
+
+- year: 2026
+  theme: "Theme name"
+  summary: "One-line description of the year's task and contest rules."
+  air: ""
+  awards: []
+  theme_video: ""
+  rulebook: "" # e.g. robocon/2026_rulebook.pdf
+  team_video: ""
+  my_role: "What I worked on this year."
+  robots:
+    - name: "Robot 1"
+      image: "" # e.g. robocon/2026/robot1.jpg
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+    - name: "Robot 2"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+  gallery: [] # e.g. [robocon/2026/g1.jpg, robocon/2026/g2.jpg]
+
+- year: 2025
+  theme: "Theme name"
+  summary: "One-line description of the year's task and contest rules."
+  air: ""
+  awards: []
+  theme_video: ""
+  rulebook: ""
+  team_video: ""
+  my_role: "What I worked on this year."
+  robots:
+    - name: "Robot 1"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+    - name: "Robot 2"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+  gallery: []
+
+- year: 2024
+  theme: "Theme name"
+  summary: "One-line description of the year's task and contest rules."
+  air: ""
+  awards: []
+  theme_video: ""
+  rulebook: ""
+  team_video: ""
+  my_role: "What I worked on this year."
+  robots:
+    - name: "Robot 1"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+    - name: "Robot 2"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+  gallery: []
+
+- year: 2023
+  theme: "Theme name"
+  summary: "One-line description of the year's task and contest rules."
+  air: ""
+  awards: []
+  theme_video: ""
+  rulebook: ""
+  team_video: ""
+  my_role: "What I worked on this year."
+  robots:
+    - name: "Robot 1"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+    - name: "Robot 2"
+      image: ""
+      role: "What this robot does in the game."
+      mechanisms:
+        - "Special mechanism"
+  gallery: []
