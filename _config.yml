@@ -294,6 +294,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # Google Search Console verification file: must stay published, but is not a page of the site
+  - scope:
+      path: "google262f162a84964372.html"
+    values:
+      sitemap: false
   # al-folio demo blog posts, hidden from the site; remove this block to bring them back
   - scope:
       path: "_posts"

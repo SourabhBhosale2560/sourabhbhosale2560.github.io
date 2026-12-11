@@ -74,6 +74,12 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade nbconvert
 
+      # The integration tests use al-folio's demo blog posts as fixtures. Those posts are
+      # unpublished on the live site, so build them here (CI workspace only, never deployed).
+      - name: Include unpublished demo posts in test builds 📝
+        run: |
+          printf '\nunpublished: true\n' >> _config.yml
+
       - name: Run comments integration test 🧪
         run: bash test/integration_comments.sh
 
