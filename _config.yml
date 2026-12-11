@@ -7,10 +7,10 @@ first_name: Sourabh
 middle_name:
 last_name: Bhosale
 contact_note: >
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+# One line, no line breaks or double quotes: the theme copies it verbatim into JSON structured data.
+description: "Robotics researcher Sourabh Bhosale: dexterous manipulation and contact perception at RRC, IIIT Hyderabad. MIT-WPU, four seasons of DD Robocon with MIT Tech Team."
 footer_text: ""
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Sourabh Bhosale, robotics, dexterous manipulation, contact perception, embedded robotics, Robotics Research Center, RRC, IIIT Hyderabad, MIT-WPU, MIT World Peace University, MIT Tech Team, Robocon, DD Robocon
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
@@ -106,9 +106,9 @@ max_width: 930px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: /assets/img/og/sourabh_bhosale.jpg # link-preview image (800x800 crop of the About photo)
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -192,9 +192,9 @@ collections:
       layout: post
     output: true
   projects:
-    output: true
+    output: false # al-folio demo projects, hidden from the site; set to true to bring back
   teachings:
-    output: true
+    output: false # al-folio demo teaching pages, hidden from the site; set to true to bring back
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -294,6 +294,11 @@ defaults:
       path: "assets"
     values:
       sitemap: false
+  # al-folio demo blog posts, hidden from the site; remove this block to bring them back
+  - scope:
+      path: "_posts"
+    values:
+      published: false
 
 sass:
   style: compressed

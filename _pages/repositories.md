@@ -1,4 +1,5 @@
 ---
+published: false # al-folio demo page, hidden from the site
 layout: page
 permalink: /repositories/
 title: repositories

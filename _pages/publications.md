@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description:
+description: Publications by Sourabh Bhosale on dexterous manipulation and contact perception, including NoContactNoWorries (IROS 2026) and AnyViewDex.
 nav: true
 nav_order: 2
 ---
