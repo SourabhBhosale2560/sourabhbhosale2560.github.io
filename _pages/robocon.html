@@ -205,6 +205,9 @@ published: false
     height: 100%;
     border: 0;
   }
+  .rc-main-video {
+    margin-top: 0;
+  }
   .rc-theme-video[hidden] {
     display: none;
   }
@@ -274,14 +277,15 @@ are skipped). {% endcomment %} {% assign rc_files = site.static_files | where_ex
     <div class="rc-theme-video" id="rc-theme-{{ y.year }}" hidden>
       <div class="rc-video" data-yt="{{ y.theme_video }}"></div>
     </div>
-    {% endif %}
-
+    {% endif %} {% assign shown = 0 %} {% if y.main_video and y.main_video != "" %}
+    <div class="rc-video rc-main-video" data-yt="{{ y.main_video }}"></div>
+    {% else %}
     <div class="rc-robots">
-      {% assign shown = 0 %} {% for r in y.robots %} {% assign imgs = "" | split: "" %} {% if r.folder and r.folder != "" %} {% assign prefix =
-      r.folder | prepend: "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix
-      %} {% case ext %} {% when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign imgs = imgs | push: url %} {%
-      endcase %} {% endif %} {% endfor %} {% elsif r.image and r.image != "" %} {% assign url = r.image | prepend: "assets/img/" | relative_url %} {%
-      assign imgs = imgs | push: url %} {% endif %} {% if imgs.size > 0 %}{% assign shown = shown | plus: 1 %}{% endif %}
+      {% for r in y.robots %} {% assign imgs = "" | split: "" %} {% if r.folder and r.folder != "" %} {% assign prefix = r.folder | prepend:
+      "/assets/img/" | append: "/" %} {% for f in rc_files %} {% assign ext = f.extname | downcase %} {% if f.path contains prefix %} {% case ext %}
+      {% when ".jpg", ".jpeg", ".png", ".gif" %} {% assign url = f.path | relative_url %} {% assign imgs = imgs | push: url %} {% endcase %} {% endif
+      %} {% endfor %} {% elsif r.image and r.image != "" %} {% assign url = r.image | prepend: "assets/img/" | relative_url %} {% assign imgs = imgs |
+      push: url %} {% endif %} {% if imgs.size > 0 %}{% assign shown = shown | plus: 1 %}{% endif %}
       <div class="rc-robot">
         {% if imgs.size > 0 %}
         <img class="rc-rotate" src="{{ imgs[0] }}" data-imgs="{{ imgs | jsonify | escape }}" alt="{{ y.year }} {{ r.name }}" loading="lazy" />
@@ -303,8 +307,7 @@ are skipped). {% endcomment %} {% assign rc_files = site.static_files | where_ex
       </div>
       {% endfor %}
     </div>
-
-    {% if y.contributions.size > 0 %}
+    {% endif %} {% if y.contributions.size > 0 %}
     <div class="rc-role">
       <strong>My contribution</strong>
       <ul>

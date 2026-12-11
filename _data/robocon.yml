@@ -13,6 +13,7 @@
 # YouTube fields take only the video ID, e.g. for https://www.youtube.com/watch?v=dQw4w9WgXcQ use "dQw4w9WgXcQ".
 # Any field left empty ("" or []) is simply hidden on the page.
 #
+# main_video: YouTube ID shown in place of the two robot cards (the robots list is then ignored)
 # air:        All India Rank at DD Robocon India (number only)
 # highlight:  optional badge for a year without an AIR, e.g. a standout robot
 # awards:     optional list of award badges
@@ -26,6 +27,7 @@
   theme_video: ""
   rulebook: "" # e.g. robocon/2026_rulebook.pdf
   team_video: ""
+  main_video: "fpvcSL-6H0I" # shown instead of the robot cards
   contributions:
     - "Electronics architecture and embedded programming"
     - "Hardware debugging"
@@ -50,6 +52,7 @@
   theme_video: ""
   rulebook: ""
   team_video: ""
+  main_video: "7hv_cUC9y4U" # shown instead of the robot cards
   contributions:
     - "Electronics Head: led the electronics of both robots"
     - "Developed the jump-and-dunk robot"
